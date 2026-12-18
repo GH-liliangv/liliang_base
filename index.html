@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#101820" />
     <meta
       name="description"
-      content="Li Liang 的个人作品与博客，记录 LI LIANG MALL 多店铺电商教学平台的设计与实践。"
+      content="Li Liang 的个人博客，记录产品、开发与持续创造。"
     />
-    <title>Li Liang — Projects, ideas & notes</title>
+    <title>LILIANG 李良-AI独立开发者</title>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,344 +20,242 @@
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <a class="skip-link" href="#journal">跳转到文章列表</a>
 
     <header class="site-header">
-      <a class="wordmark" href="#home" aria-label="Li Liang 首页">
-        <img class="wordmark-symbol" src="./assets/li-liang-avatar.jpg" alt="" />
-        <span class="wordmark-copy">LI LIANG<small>PERSONAL JOURNAL</small></span>
+      <a class="wordmark" href="#home" aria-label="Li Liang 博客首页">
+        <img src="./assets/li-liang-avatar.jpg" alt="" />
+        <span>LI LIANG<small>PERSONAL JOURNAL</small></span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a href="#home">首页</a>
-        <a href="#work">项目</a>
         <a href="#journal">文章</a>
-        <a href="#about">关于</a>
+        <a href="https://mall.liliangv.com" target="_blank" rel="noreferrer">商城 <span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="header-contact" href="https://mall.liliangv.com" target="_blank" rel="noreferrer">
-        进入商城 <span aria-hidden="true">↗</span>
-      </a>
+      <div class="account-nav">
+        <a class="account-link" id="open-user-auth" href="https://mall.liliangv.com/#/login">登录</a>
+        <a class="account-register" href="https://mall.liliangv.com/#/register">注册</a>
+        <div class="account-profile" id="account-profile" hidden>
+          <button class="profile-trigger" id="profile-trigger" type="button" aria-label="打开用户菜单" aria-controls="profile-popover" aria-expanded="false">
+            <img id="profile-avatar" src="./assets/li-liang-avatar.jpg" alt="" />
+          </button>
+          <section class="profile-popover" id="profile-popover" aria-label="用户信息与每日签到">
+            <div class="profile-user">
+              <img id="profile-avatar-large" src="./assets/li-liang-avatar.jpg" alt="" />
+              <div>
+                <strong id="profile-nickname"></strong>
+                <span id="profile-username"></span>
+              </div>
+              <div class="profile-points">
+                <strong id="profile-points">0</strong>
+                <span>账号总积分</span>
+              </div>
+            </div>
+            <div class="profile-account-actions">
+              <button class="profile-edit-trigger" id="profile-edit-trigger" type="button" aria-controls="profile-name-form" aria-expanded="false">修改昵称</button>
+              <button class="profile-logout" id="profile-logout" type="button">退出登录</button>
+            </div>
+            <form class="profile-name-form" id="profile-name-form" hidden>
+              <label for="profile-nickname-input">新的显示昵称</label>
+              <div class="profile-name-fields">
+                <input id="profile-nickname-input" name="nickname" maxlength="30" autocomplete="nickname" required />
+                <button class="profile-name-save" type="submit">保存</button>
+                <button class="profile-name-cancel" id="profile-name-cancel" type="button">取消</button>
+              </div>
+            </form>
+            <p class="profile-name-status" id="profile-name-status" role="status" aria-live="polite" hidden></p>
+            <div class="profile-calendar-heading">
+              <strong>签到日历</strong>
+              <div class="profile-month-controls">
+                <button id="profile-month-prev" type="button" aria-label="上一个月">‹</button>
+                <span id="profile-month-label"></span>
+                <button id="profile-month-next" type="button" aria-label="下一个月">›</button>
+              </div>
+            </div>
+            <div class="profile-calendar-weekdays" aria-hidden="true">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="profile-calendar-days" id="profile-calendar-days" aria-label="本月签到情况"></div>
+            <p class="profile-checkin-status" id="profile-checkin-status" role="status" aria-live="polite"></p>
+            <button class="profile-checkin-button" id="profile-checkin-button" type="button">签到领取 10 积分</button>
+          </section>
+        </div>
+      </div>
     </header>
 
-    <main id="main-content">
-      <section class="hero" id="home" aria-label="LI LIANG MALL 项目轮播">
-        <div class="hero-slides" id="hero-slides">
-          <article
-            class="hero-slide is-active"
-            data-scene="learning"
-            aria-hidden="false"
-          >
-            <div class="hero-background" aria-hidden="true"></div>
-            <div class="hero-content">
-              <p class="hero-kicker"><span></span> LI LIANG MALL <b>/</b> PROJECT 01</p>
-              <h1>把课堂，<br />搬进真实交易场景。</h1>
-              <p class="hero-description">
-                学员自营店铺 · 自主上架与定价。<br />
-                让经营与交易，成为看得见的实践过程。
-              </p>
-              <a class="hero-cta" href="./project.html">
-                了解项目 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="hero-product-stage" aria-hidden="true">
-              <div class="stage-orbit orbit-outer"></div>
-              <div class="stage-orbit orbit-inner"></div>
-              <div class="stage-product stage-product-main">
-                <img src="./assets/product-headphones.svg" alt="" />
-              </div>
-              <div class="stage-product stage-product-small">
-                <img src="./assets/product-watch.svg" alt="" />
-              </div>
-              <div class="stage-caption"><span>01</span> 商品 · 店铺 · 交易</div>
-            </div>
-            <p class="hero-image-note">A REAL COMMERCE LEARNING PLATFORM</p>
-          </article>
-
-          <article class="hero-slide" data-scene="discovery" aria-hidden="true">
-            <div class="hero-background" aria-hidden="true"></div>
-            <div class="hero-content">
-              <p class="hero-kicker"><span></span> FIND WHAT YOU NEED <b>/</b> 02</p>
-              <h2>从商品发现，<br />到安心下单。</h2>
-              <p class="hero-description">
-                按分类、价格和包邮条件筛选。<br />
-                在商品详情里比较规格、运费与买家评价。
-              </p>
-              <a class="hero-cta" href="./project.html#catalog">
-                探索商品目录 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="hero-product-stage discovery-stage" aria-hidden="true">
-              <div class="discovery-window">
-                <div class="window-top"><i></i><i></i><i></i><span>全部商品</span></div>
-                <div class="window-search">搜索商品 / 店铺 <b>⌕</b></div>
-                <div class="window-categories"><span>数码电子</span><span>家居生活</span><span>食品生鲜</span></div>
-                <div class="window-products">
-                  <img src="./assets/product-headphones.svg" alt="" />
-                  <img src="./assets/product-speaker.svg" alt="" />
-                </div>
-                <div class="window-filter"><span>价格区间</span><span>仅看包邮</span><span>评分</span></div>
-              </div>
-              <div class="stage-caption"><span>02</span> 搜索 · 筛选 · 比较</div>
-            </div>
-            <p class="hero-image-note">A CLEARER WAY TO CHOOSE</p>
-          </article>
-
-          <article class="hero-slide" data-scene="shops" aria-hidden="true">
-            <div class="hero-background" aria-hidden="true"></div>
-            <div class="hero-content">
-              <p class="hero-kicker"><span></span> STORES WITH THEIR OWN STORIES <b>/</b> 03</p>
-              <h2>让每一家店，<br />都有自己的经营方式。</h2>
-              <p class="hero-description">
-                店铺介绍、公告、商品与评价各自呈现。<br />
-                灵活运费模板，适配不同店铺的日常经营。
-              </p>
-              <a class="hero-cta" href="./project.html#shops">
-                了解店铺页面 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="hero-product-stage shops-stage" aria-hidden="true">
-              <div class="shop-orbit"></div>
-              <div class="shop-stage-card">
-                <img src="./assets/shop-digital.svg" alt="" />
-                <div><b>LI LIANG 数码优选馆</b><span>商品 · 公告 · 评价</span></div>
-              </div>
-              <div class="shop-stage-card shop-stage-card-secondary">
-                <img src="./assets/shop-lifestyle.svg" alt="" />
-                <div><b>LI LIANG 拾光家居</b><span>独立店铺主页</span></div>
-              </div>
-              <div class="stage-caption"><span>03</span> 多店铺 · 自主经营</div>
-            </div>
-            <p class="hero-image-note">EVERY STORE HAS ROOM TO GROW</p>
-          </article>
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-outer" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-inner" aria-hidden="true"></div>
+        <div class="hero-sweep" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> NOTES ON BUILDING WHAT MATTERS</p>
+          <h1 id="hero-title">把想法写下来，<br /><span>让创造继续发生。</span></h1>
+          <p class="hero-description">关于产品、开发与持续创造的记录。<br />从一个问题开始，写下正在发生的过程。</p>
+          <a class="hero-cta" href="#profile-film">观看个人短片 <span aria-hidden="true">↓</span></a>
         </div>
-
-        <div class="hero-controls" aria-label="轮播控制">
-          <div class="hero-counter"><span id="current-slide">01</span><i></i>03</div>
-          <div class="hero-dots" role="group" aria-label="选择轮播内容">
-            <button class="hero-dot is-active" type="button" aria-label="第 1 张" aria-current="true" data-slide="0"></button>
-            <button class="hero-dot" type="button" aria-label="第 2 张" aria-current="false" data-slide="1"></button>
-            <button class="hero-dot" type="button" aria-label="第 3 张" aria-current="false" data-slide="2"></button>
-          </div>
-          <div class="hero-arrow-group">
-            <button class="hero-arrow" id="previous-slide" type="button" aria-label="上一张">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-            </button>
-            <button class="hero-arrow" id="next-slide" type="button" aria-label="下一张">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-            </button>
-          </div>
-          <button class="hero-play" id="toggle-autoplay" type="button" aria-label="暂停轮播">
-            <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8" /></svg>
-            <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 7 4.5-7 4.5z" /></svg>
-          </button>
+        <div class="hero-index" aria-hidden="true">
+          <span>FIELD NOTES</span>
+          <strong>01</strong>
+          <i></i>
+          <small>LI LIANG · 2026</small>
         </div>
-        <a class="scroll-cue" href="#intro"><span></span> 向下探索</a>
+        <a class="scroll-cue" href="#profile-film"><span></span> 向下探索</a>
       </section>
 
-      <section class="intro section-wrap" id="intro" aria-labelledby="intro-title">
-        <div class="intro-heading">
-          <p class="section-kicker">A PLATFORM FOR REAL PRACTICE</p>
-          <h2 id="intro-title">自主开店，自主定价。<br /><span>让学习走进真实场景。</span></h2>
-        </div>
-        <div class="intro-copy">
-          <p>
-            LI LIANG MALL 是一个多店铺电商实训教学平台。学员可以加入平台、创建自营店铺、上架商品并设置价格；
-            平台还提供商品筛选、运费模板、订单与评价等经营流程。
-          </p>
-          <p class="demo-note">项目用于教学演示，不涉及真实支付与真实交易。</p>
-          <a class="underlined-link" href="./project.html">查看平台与页面介绍 <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
-      <section class="work-section" id="work" aria-labelledby="work-title">
-        <div class="section-wrap work-heading">
-          <div>
-            <p class="section-kicker">THE PLATFORM, PAGE BY PAGE</p>
-            <h2 id="work-title">从首页，到每个关键页面</h2>
-          </div>
-          <a class="underlined-link" href="./project.html">查看完整项目 <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="case-grid section-wrap">
-          <a class="case-card" href="./project.html#catalog">
-            <div class="case-preview catalog-preview" aria-hidden="true">
-              <div class="preview-topbar"><span>全部商品</span><i></i><i></i></div>
-              <div class="preview-category-row"><b>商品分类</b><span>数码电子</span><span>家居生活</span><span>食品生鲜</span></div>
-              <div class="preview-filter-row"><b>价格区间</b><span>最低价</span><span>—</span><span>最高价</span><strong>仅看包邮</strong></div>
-              <div class="preview-sort-row"><b>综合</b><span>销量</span><span>价格</span><span>评分</span><span>最新上架</span></div>
-              <div class="preview-product-row">
-                <img src="./assets/product-headphones.svg" alt="" />
-                <img src="./assets/product-watch.svg" alt="" />
-                <img src="./assets/product-speaker.svg" alt="" />
-              </div>
+      <section class="profile-film" id="profile-film" aria-labelledby="profile-film-title">
+        <div class="profile-film-inner">
+          <div class="profile-film-heading">
+            <div>
+              <p class="eyebrow"><span></span> A PROFILE IN MOTION</p>
+              <h2 id="profile-film-title">在不同现场，<br /><span>把专业变成实践。</span></h2>
             </div>
-            <div class="case-card-copy">
-              <p class="case-index">01 <span>商品目录</span></p>
-              <h3>先找到合适的商品</h3>
-              <p>分类、价格区间、包邮筛选与多种排序方式，帮助浏览者快速缩小选择范围。</p>
-              <span class="case-link">了解商品浏览 <b aria-hidden="true">↗</b></span>
-            </div>
-          </a>
-
-          <a class="case-card" href="./project.html#product-detail">
-            <div class="case-preview detail-preview" aria-hidden="true">
-              <img class="detail-product-img" src="./assets/product-headphones.svg" alt="" />
-              <div class="detail-product-copy">
-                <span>LI LIANG 数码优选馆</span>
-                <b>主动降噪蓝牙耳机 Pro</b>
-                <small>40dB 深度降噪 · 36 小时续航</small>
-                <strong>¥249</strong>
-                <i>规格参数　累计评价　商品详情</i>
-              </div>
-            </div>
-            <div class="case-card-copy">
-              <p class="case-index">02 <span>商品详情</span></p>
-              <h3>重要信息，一页看清</h3>
-              <p>商品图、规格、库存、配送、评价与店铺信息集中呈现，支持收藏、加购和下单演示。</p>
-              <span class="case-link">了解商品详情 <b aria-hidden="true">↗</b></span>
-            </div>
-          </a>
-
-          <a class="case-card" href="./project.html#shops">
-            <div class="case-preview shops-preview" aria-hidden="true">
-              <div class="preview-shop-header">
-                <img src="./assets/shop-digital.svg" alt="" />
-                <div><b>LI LIANG 数码优选馆</b><span>专注好用不贵的数码好物</span></div>
-                <strong>4.8 分</strong>
-              </div>
-              <div class="preview-shop-notice"><b>店铺公告</b><span>全场数码好物 满 199 元包邮</span></div>
-              <div class="preview-shop-grid">
-                <img src="./assets/product-headphones.svg" alt="" />
-                <img src="./assets/product-watch.svg" alt="" />
-                <img src="./assets/product-dock.svg" alt="" />
-              </div>
-            </div>
-            <div class="case-card-copy">
-              <p class="case-index">03 <span>店铺主页</span></p>
-              <h3>让每家店，都有自己的空间</h3>
-              <p>店铺介绍、评分、公告、商品数量和在售商品各自呈现，形成清楚的店铺入口。</p>
-              <span class="case-link">了解店铺页面 <b aria-hidden="true">↗</b></span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <div class="section-wrap about-inner">
-          <div class="about-label">
-            <p class="section-kicker">LI LIANG / 2026</p>
-            <span>PERSONAL PROJECTS & NOTES</span>
-          </div>
-          <div class="about-copy">
-            <h2 id="about-title">把想法做出来，<br /><span>再把过程分享出来。</span></h2>
-            <p>
-              这里记录我参与构建的产品、观察和实践。<br />
-              LI LIANG MALL 是其中一个持续打磨的项目。
+            <p class="profile-film-intro">
+              无人机驾驶、网络创业与电子商务、健康管理，<br />
+              以及镜头前的直播实践。
             </p>
-            <a class="underlined-link" href="https://mall.liliangv.com" target="_blank" rel="noreferrer">
-              进入 LI LIANG MALL <span aria-hidden="true">↗</span>
-            </a>
           </div>
-          <div class="about-stamp" aria-hidden="true">
-            <span>LI LIANG</span><span>KEEP BUILDING</span><i>✳</i>
+          <div class="profile-film-player">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="./assets/li-liang-profile-film-poster.jpg"
+              aria-label="李良个人介绍短片：无人机驾驶、网络创业、电子商务、健康管理与直播实践"
+            >
+              <source src="./assets/li-liang-profile-film.mp4" type="video/mp4" />
+              您的浏览器不支持 HTML 视频播放。
+            </video>
+          </div>
+          <div class="profile-film-footer">
+            <span>LI LIANG · PERSONAL PROFILE</span>
+            <span>16:9　/　约 33 秒</span>
           </div>
         </div>
       </section>
 
-      <section class="journal-section section-wrap" id="journal" aria-labelledby="journal-title">
-        <div class="journal-heading">
-          <div>
-            <p class="section-kicker">FIELD NOTES & IDEAS</p>
-            <h2 id="journal-title">最近的记录</h2>
+      <section class="journal-section" id="journal" aria-labelledby="journal-title">
+        <div class="journal-inner">
+          <div class="journal-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark"><span></span> THE JOURNAL</p>
+              <h2 id="journal-title">文章记录</h2>
+            </div>
+            <div class="journal-tools">
+              <label class="search-box">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m12.5 12.5 4 4" /></svg>
+                <input id="article-search" type="search" placeholder="搜索文章" aria-label="搜索文章" />
+                <kbd>/</kbd>
+              </label>
+              <button class="admin-trigger journal-admin-trigger" id="open-admin" type="button" hidden>写文章 <span aria-hidden="true">↗</span></button>
+            </div>
           </div>
-          <label class="search-box">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m12.5 12.5 4 4" /></svg>
-            <input id="article-search" type="search" placeholder="搜索文章" aria-label="搜索文章" />
-            <kbd>/</kbd>
-          </label>
-        </div>
-
-        <div class="journal-toolbar">
-          <p>关于产品、开发与持续创造的笔记。</p>
-          <div class="filter-row" role="group" aria-label="按分类筛选文章">
-            <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">全部 <span>03</span></button>
-            <button class="filter-chip" type="button" data-filter="product" aria-pressed="false">产品思考</button>
-            <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">AI 与开发</button>
-            <button class="filter-chip" type="button" data-filter="life" aria-pressed="false">创造日常</button>
+          <div class="journal-meta">
+            <p id="article-status" role="status" aria-live="polite">正在载入文章…</p>
+            <span id="article-count"></span>
           </div>
-        </div>
-
-        <div class="article-list" id="article-list">
-          <details class="article-card" data-category="product" data-search="从想法到上线 个人项目 产品 开发 迭代 发布">
-            <summary>
-              <span class="article-number">01</span>
-              <span class="article-copy">
-                <span class="article-category">产品思考 <i></i> 5 MIN READ</span>
-                <span class="article-title">从一个想法到上线：让个人项目真正开始</span>
-                <span class="article-excerpt">不必先等一个完美的计划。把最小的可用版本做出来，反馈才会出现。</span>
-              </span>
-              <time datetime="2026-11-26">2026.11.26</time>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </summary>
-            <div class="article-body">
-              <p>很多个人项目停在“再想清楚一点”。但一个想法只有遇到真实的使用场景，才会显露出值得继续的部分。先写下它为谁解决什么问题，再做一条最短的使用路径。</p>
-              <p>发布不是终点，而是第一次获得反馈的开始。小步上线、认真观察、持续调整，比一开始追求面面俱到更容易把项目带到真实世界。</p>
-            </div>
-          </details>
-
-          <details class="article-card" data-category="ai" data-search="AI Agent 人与工具 协作 工作流 自动化">
-            <summary>
-              <span class="article-number">02</span>
-              <span class="article-copy">
-                <span class="article-category">AI 与开发 <i></i> 4 MIN READ</span>
-                <span class="article-title">Agent 时代，好的工作流从哪里开始？</span>
-                <span class="article-excerpt">工具可以替我们加速，但先想清楚要解决什么，依然是人的工作。</span>
-              </span>
-              <time datetime="2026-11-18">2026.11.18</time>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </summary>
-            <div class="article-body">
-              <p>试着从一个真实、重复又足够具体的小任务开始，而不是先追逐工具本身。把输入、判断和期望结果说清楚，再观察 Agent 能稳定完成哪一段。</p>
-              <p>好的自动化不只是减少点击，也让人更容易检查结果、修正方向，并保留对最终决定的掌控。</p>
-            </div>
-          </details>
-
-          <details class="article-card" data-category="life" data-search="持续创造 习惯 长期主义 记录 创作">
-            <summary>
-              <span class="article-number">03</span>
-              <span class="article-copy">
-                <span class="article-category">创造日常 <i></i> 3 MIN READ</span>
-                <span class="article-title">持续创造：让小小的进展留下痕迹</span>
-                <span class="article-excerpt">记录过程不是为了证明忙碌，而是为了看见自己正在慢慢前进。</span>
-              </span>
-              <time datetime="2026-11-08">2026.11.08</time>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </summary>
-            <div class="article-body">
-              <p>长期创造不一定每天都有惊人的产出。记下一次尝试、一段判断或一个还没解决的问题，就已经为下一次开始留下了线索。</p>
-              <p>当这些片段积累起来，回头看时就不再只有零散的结果，还能看见方法怎样改变、问题怎样被解决，以及下一步可以去哪里。</p>
-            </div>
-          </details>
+          <div class="article-list" id="article-list"></div>
           <p class="empty-state" id="empty-state" hidden>没有找到匹配的文章，试试其他关键词。</p>
-        </div>
-      </section>
-
-      <section class="contact-section" id="contact">
-        <div class="contact-inner section-wrap">
-          <div>
-            <p class="section-kicker">VISIT THE MALL DEMO</p>
-            <h2>想看看项目细节？<br /><span>从商城页面开始。</span></h2>
-          </div>
-          <a class="contact-link" href="https://mall.liliangv.com" target="_blank" rel="noreferrer">
-            进入商城演示 <span aria-hidden="true">↗</span>
-          </a>
+          <nav class="pagination" id="pagination" aria-label="文章分页"></nav>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="footer-wordmark" href="#home"><span>LI LIANG</span> PERSONAL JOURNAL</a>
+      <a class="footer-wordmark" href="#home"><img src="./assets/li-liang-avatar.jpg" alt="" /> LI LIANG</a>
       <p>Keep building. Keep sharing.</p>
-      <a href="https://mall.liliangv.com" target="_blank" rel="noreferrer">LI LIANG MALL ↗</a>
+      <a href="https://mall.liliangv.com" target="_blank" rel="noreferrer">进入商城 <span aria-hidden="true">↗</span></a>
     </footer>
+
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="admin-panel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span></span> AUTHOR CONSOLE</p>
+            <h2 id="admin-title">博客管理</h2>
+          </div>
+          <button class="icon-button" id="close-admin" type="button" aria-label="关闭">×</button>
+        </div>
+        <p class="admin-notice">使用 LI LIANG MALL 平台管理员账号登录。图片与视频会上传至商城服务器。</p>
+
+        <form class="admin-login" id="admin-login">
+          <label>管理员账号<input name="username" autocomplete="username" required /></label>
+          <label>密码<input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="admin-submit" type="submit">登录管理后台</button>
+        </form>
+
+        <section class="admin-editor" id="admin-editor" hidden>
+          <div class="editor-toolbar">
+            <span id="admin-user-label"></span>
+            <button class="text-button" id="admin-logout" type="button">退出登录</button>
+          </div>
+          <div class="admin-posts">
+            <div class="admin-posts-heading"><h3>已发布与草稿</h3><button class="text-button" id="new-post" type="button">＋ 新文章</button></div>
+            <div id="admin-post-list" class="admin-post-list"></div>
+          </div>
+          <form id="article-form" class="article-form">
+            <input name="id" type="hidden" />
+            <label>文章标题<input name="title" maxlength="120" required /></label>
+            <div class="form-pair">
+              <label>分类
+                <select name="category">
+                  <option value="product">产品思考</option>
+                  <option value="development">开发记录</option>
+                  <option value="life">创造日常</option>
+                </select>
+              </label>
+              <label>摘要<input name="summary" maxlength="300" required /></label>
+            </div>
+            <label>正文
+              <textarea name="content" rows="9" required placeholder="写下文章内容。上传的图片和视频会插入到光标位置。"></textarea>
+            </label>
+            <div class="upload-row">
+              <button class="upload-button" type="button" data-upload="image">插入图片</button>
+              <button class="upload-button" type="button" data-upload="video">插入视频</button>
+              <span>图片 ≤ 5 MB · 视频 ≤ 24 MB</span>
+              <input id="media-file" type="file" hidden />
+            </div>
+            <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
+            <div class="editor-actions">
+              <button class="admin-secondary" type="button" data-save-status="draft">保存草稿</button>
+              <button class="admin-submit" type="button" data-save-status="published">发布文章</button>
+            </div>
+          </form>
+        </section>
+        <p class="admin-error" id="admin-error" role="alert" hidden></p>
+      </div>
+    </dialog>
+
+    <dialog class="admin-dialog comment-auth-dialog" id="comment-auth-dialog" aria-labelledby="comment-auth-title">
+      <div class="admin-panel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span></span> JOIN THE CONVERSATION</p>
+            <h2 id="comment-auth-title">登录</h2>
+          </div>
+          <button class="icon-button" id="close-comment-auth" type="button" aria-label="关闭">×</button>
+        </div>
+        <p class="comment-auth-context" id="comment-auth-context" role="status">登录后即可继续发表评论。</p>
+        <div class="comment-auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="is-active" type="button" data-auth-mode="login" role="tab" aria-selected="true">登录</button>
+          <button type="button" data-auth-mode="register" role="tab" aria-selected="false">注册</button>
+        </div>
+        <form class="comment-auth-form" id="comment-login-form">
+          <label>账号 / 手机号<input name="username" autocomplete="username" required /></label>
+          <label>密码<input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="admin-submit" type="submit">登录</button>
+        </form>
+        <form class="comment-auth-form" id="comment-register-form" hidden>
+          <label>机构邀请码<input name="inviteCode" autocomplete="off" required /></label>
+          <label>账号<input name="username" minlength="2" maxlength="20" autocomplete="username" required /></label>
+          <label>昵称（选填）<input name="nickname" maxlength="30" autocomplete="nickname" /></label>
+          <label>密码（至少 6 位）<input name="password" type="password" minlength="6" autocomplete="new-password" required /></label>
+          <label>确认密码<input name="confirmPassword" type="password" minlength="6" autocomplete="new-password" required /></label>
+          <button class="admin-submit" type="submit">注册并继续评论</button>
+        </form>
+        <p class="comment-auth-error" id="comment-auth-error" role="alert" hidden></p>
+        <p class="comment-auth-note">注册需要有效的机构邀请码；完成登录或注册后会返回当前文章评论。</p>
+      </div>
+    </dialog>
   </body>
 </html>
